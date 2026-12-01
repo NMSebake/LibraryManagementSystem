@@ -1,4 +1,11 @@
 import { Routes } from '@angular/router';
 import { MemberForm } from './components/member-form/member-form';
+import { BookDetail } from './components/book-detail/book-detail';
+import { BookList } from './components/book-list/book-list';
 
-export const routes: Routes = [{ path: 'member-form', component: MemberForm }];
+export const routes: Routes = [
+  { path: '', redirectTo: 'books', pathMatch: 'full' },
+  { path: 'books', component: BookList },
+  { path: 'member-form', component: MemberForm },
+  { path: 'books/:id', component: BookDetail },
+];

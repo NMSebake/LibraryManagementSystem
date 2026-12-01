@@ -28,10 +28,11 @@ app.get('/books', (req, res) => {
 }) 
 
 // Get book by ID
-app.get('/book/:id', (req, res) => {
+app.get('/books/:id', (req, res) => {
     const data = loadData();
-    const bookid = parseInt(req.params.id, 10);
-    const book = data.books.find(c => c.id === bookid);
+    // const bookid = parseInt(req.params.id, 10);
+    const bookId = Number(req.params.id);
+    const book = data.books.find(c => c.id === bookId);
     if (book) {
         res.json(book);
     } else {
@@ -53,7 +54,7 @@ app.post('/books', (req, res) => {
 // Still need code for the members
 
 // Start the server
-const PORT = 3000;
+const PORT = 3001;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`)
 })

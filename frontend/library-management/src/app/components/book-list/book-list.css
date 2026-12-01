@@ -1,0 +1,21 @@
+
+h3 {
+    margin: 0 0 0.5rem 0;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: blue;
+}
+
+img {
+    width: 90px;
+    height: 75px;
+}

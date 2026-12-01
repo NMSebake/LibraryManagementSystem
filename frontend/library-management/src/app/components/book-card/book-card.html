@@ -1,6 +1,4 @@
-<p>book-card works!</p>
-<p>book-list works!</p>
-<h2>Book List</h2>
+<!-- <h2>Book List</h2>
 <div class="book-container">
   @for (book of books; track book.id) {
     <div class="book-card">
@@ -8,16 +6,34 @@
 
       <div class="book-info">
         <h3>{{ book.title }}</h3>
-        <!-- <p>Author: {{ book.author }}</p>
-        <p>Category: {{ book.category }}</p>
-        <p>Publisher: {{ book.publisher }}</p>
-        <p>Published: {{ book.publishedYear }}</p>
-        <p>Available Copies: {{ book.totalcopies }}</p> -->
-        <button (click)="viewDetails(books[0].title)">View Details</button>
+        <button (click)="goToDetails(book.id)">See Details</button>
+
         <button>Rent Book</button>
       </div>
     </div>
   } @empty {
     <p>No books available</p>
   }
+</div> -->
+
+<div class="book-card">
+  <div class="image-container">
+    <img [ngSrc]="book.bookcover" [alt]="book.title" fill priority />
+  </div>
+  <h3>{{ book.title }}</h3>
+  <!-- <p>{{ book.author }}</p> -->
+  <button (click)="goToDetails(book.id)">See Details</button>
+  <button (click)="onBookRented()">Rent Book</button>
 </div>
+
+<!-- id: number;
+  title: String;
+  author: String;
+  isbn: String;
+  category: String;
+  publisher: String;
+  publishedYear: Date;
+  description: String;
+  language: String;
+  totalcopies: number;
+  bookcover: String; -->

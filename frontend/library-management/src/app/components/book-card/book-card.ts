@@ -1,35 +1,33 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Book } from '../../models/book.model';
 import { BookService } from '../../services/book';
+import { OutletContext, Router, RouterLink } from '@angular/router';
+import { CurrencyPipe, DatePipe, NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-book-card',
-  imports: [],
+  imports: [DatePipe, CurrencyPipe, NgOptimizedImage],
   templateUrl: './book-card.html',
   styleUrl: './book-card.css',
 })
 export class BookCard {
-  books: Book[] = [];
+  // books: Book[] = [];
+  @Input() book!: Book;
+  @Output() bookRented = new EventEmitter<Book>();
 
-  constructor(
-    private bookService: BookService,
-    private cdr: ChangeDetectorRef,
-  ) {}
+  // constructor(Ret
+  //   private bookService: BookService,
+  //   private cdr: ChangeDetectorRef,
+  //   private router: Router,
+  // ) {}
 
-  ngOnInit(): void {
-    this.bookService.getBooks().subscribe({
-      next: (data: Book[]) => {
-        this.books = data;
+  constructor(private router: Router) {}
 
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        console.error('Error fetching books:', err);
-      },
-    });
+  goToDetails(id: number): void {
+    this.router.navigate(['/books', id]);
   }
 
-  viewDetails(title: String): void {
-    alert(`Viewing details for ${title}`);
+  onBookRented(): void {
+    this.bookRented.emit(this.book);
   }
 }

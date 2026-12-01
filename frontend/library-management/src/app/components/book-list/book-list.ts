@@ -14,46 +14,47 @@ import { BookCard } from '../book-card/book-card';
 })
 
 // export class BookList implements OnInit {
-export class BookList {
-  // books: Book[] = [];
+export class BookList implements OnInit {
+  title: string = 'Available Books';
 
-  // constructor(
-  //   private bookService: BookService,
-  //   private cdr: ChangeDetectorRef,
-  // ) {}
+  books: Book[] = [];
+  errorMessage = '';
+  isLoading = false;
 
-  // ngOnInit(): void {
-  //   this.bookService.getBooks().subscribe({
-  //     next: (data: Book[]) => {
-  //       this.books = data;
+  constructor(
+    private bookService: BookService,
+    private cdr: ChangeDetectorRef,
+  ) {}
 
-  //       this.cdr.detectChanges();
-  //     },
-  //     error: (err) => {
-  //       console.error('Error fetching books:', err);
-  //     },
-  //   });
-  // }
+  ngOnInit(): void {
+    this.loadBooks();
+  }
 
-  // viewDetails(title: String): void {
-  //   alert(`Viewing details for ${title}`);
-  // }
-  // ngOnInit(): void {
-  //   this.loadBooks();
-  // }
+  loadBooks(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
 
-  // loadBooks(): void {
-  //   this.bookService.getBooks().subscribe({
-  //     next: (data) => {
-  //       this.books = data;
-  //       console.log('Books retrieved:', this.books);
-  //     },
-  //     error: (err) => {
-  //       console.error('Error retrieving books:', err);
-  //     },
-  //   });
-  // }
-  // getBooks(): Book[] {
-  //   return this.books;
-  // }
+    this.bookService.getBooks().subscribe({
+      next: (data: Book[]) => {
+        this.books = data;
+        this.isLoading = false;
+
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading books:', err);
+
+        this.errorMessage =
+          'Unable to load books. \nPlease try again or start the server in the backend folder using node server.js';
+
+        this.isLoading = false;
+
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  onBookRented(book: Book): void {
+    console.log('Parent heard about renting:', book.title);
+  }
 }

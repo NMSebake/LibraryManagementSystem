@@ -1,18 +1,16 @@
-<!-- <p>book-list works!</p>
-<h2>Book List</h2>
-<div class="book-container">
-  @for (book of books; track book.id) {
-    <div class="book-card">
-      <img [src]="book.bookcover" [alt]="book.title" class="book-cover" width="100" />
+<h2>{{ title }}</h2>
 
-      <div class="book-info">
-        <h3>{{ book.title }}</h3>
-        <button (click)="viewDetails(books[0].title)">View Details</button>
-        <button>Rent Book</button>
-      </div>
-    </div>
-  } @empty {
-    <p>No books available</p>
-  }
-</div> -->
-<app-book-card></app-book-card>
+@if (isLoading) {
+  <p>Lading courses...</p>
+}
+
+@if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+}
+
+@if (!isLoading && !errorMessage && books.length === 0) {
+  <p>No books are currently available</p>
+}
+@for (book of books; track book.id) {
+  <app-book-card [book]="book" (bookRented)="onBookRented($event)"></app-book-card>
+}
