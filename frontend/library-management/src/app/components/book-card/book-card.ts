@@ -6,7 +6,7 @@ import { CurrencyPipe, DatePipe, NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-book-card',
-  imports: [DatePipe, CurrencyPipe, NgOptimizedImage],
+  imports: [NgOptimizedImage],
   templateUrl: './book-card.html',
   styleUrl: './book-card.css',
 })
