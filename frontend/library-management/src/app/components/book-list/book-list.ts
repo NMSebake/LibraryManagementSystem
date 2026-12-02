@@ -54,7 +54,7 @@ export class BookList implements OnInit {
     });
   }
 
-  onBookRented(book: Book): void {
-    console.log('Parent heard about renting:', book.title);
+  onBookBought(book: Book): void {
+    console.log('Parent heard about buying:', book.title);
   }
 }

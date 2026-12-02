@@ -12,6 +12,7 @@
       "description": "A practical guide to writing clean, readable, maintainable, and efficient software code.",
       "language": "English",
       "totalcopies": 5,
+      "price": 1190,
       "bookcover": "clean-code.png"
     },
     {
@@ -25,6 +26,7 @@
       "description": "A guide to practical software development techniques, problem-solving, and professional programming practices.",
       "language": "English",
       "totalcopies": 4,
+      "price": 1045,
       "bookcover": "pragmatic-programmer.png"
     },
     {
@@ -38,6 +40,7 @@
       "description": "Explores how small daily improvements can create remarkable long-term personal and professional results.",
       "language": "English",
       "totalcopies": 6,
+      "price": 255,
       "bookcover": "atomic-habits.png"
     },
     {
@@ -51,6 +54,7 @@
       "description": "Explores the relationship between human behaviour, financial decisions, wealth creation, and investing.",
       "language": "English",
       "totalcopies": 5,
+      "price": 500,
       "bookcover": "psychology-of-money.png"
     },
     {
@@ -64,6 +68,7 @@
       "description": "Explains financial literacy, investing, assets, liabilities, and different approaches to building wealth.",
       "language": "English",
       "totalcopies": 3,
+      "price": 750,
       "bookcover": "rich-dad-poor-dad.png"
     },
     {
@@ -77,6 +82,7 @@
       "description": "A young shepherd travels in search of treasure and discovers lessons about purpose, destiny, and self-discovery.",
       "language": "English",
       "totalcopies": 7,
+      "price": 450,
       "bookcover": "the-alchemist.png"
     }
   ]

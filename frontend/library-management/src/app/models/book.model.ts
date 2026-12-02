@@ -9,5 +9,6 @@ export interface Book {
   description: String;
   language: String;
   totalcopies: number;
+  price: number;
   bookcover: String;
 }

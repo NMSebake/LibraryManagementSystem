@@ -1,0 +1,57 @@
+.hero-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* align-items: center; */
+  gap: 2.5rem;
+  max-width: 1200px; 
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.hero-text {
+    align-items: start;
+}
+.hero-media img {
+  width: 70%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.hero-media {
+    display: flex;
+    justify-content: end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.mission-vision-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    height: 50px;
+    /* align-items: center; */
+    gap: 2.5rem;
+    /* max-width: 1200px;  */
+    margin: 0 auto;
+    padding-top: 0rem;
+    padding-bottom: 0;
+    align-items: end;
+    /* padding: 4rem 2rem; */
+}
+
+.mission-media img {
+    width:100px;
+    height: 70px
+}
+
+.vision-media img {
+    width: 100px;
+    height: 70px;
+    /* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
+}
+
+.what-we-offer-media img{
+    width: 100px;
+    height: 70px;
+}
+

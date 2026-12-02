@@ -12,5 +12,5 @@
   <p>No books are currently available</p>
 }
 @for (book of books; track book.id) {
-  <app-book-card [book]="book" (bookRented)="onBookRented($event)"></app-book-card>
+  <app-book-card [book]="book" (bookbought)="onBookBought($event)"></app-book-card>
 }

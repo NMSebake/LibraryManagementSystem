@@ -13,13 +13,7 @@ import { CurrencyPipe, DatePipe, NgOptimizedImage } from '@angular/common';
 export class BookCard {
   // books: Book[] = [];
   @Input() book!: Book;
-  @Output() bookRented = new EventEmitter<Book>();
-
-  // constructor(Ret
-  //   private bookService: BookService,
-  //   private cdr: ChangeDetectorRef,
-  //   private router: Router,
-  // ) {}
+  @Output() bookbought = new EventEmitter<Book>();
 
   constructor(private router: Router) {}
 
@@ -27,7 +21,7 @@ export class BookCard {
     this.router.navigate(['/books', id]);
   }
 
-  onBookRented(): void {
-    this.bookRented.emit(this.book);
+  onBookBought(): void {
+    this.bookbought.emit(this.book);
   }
 }
