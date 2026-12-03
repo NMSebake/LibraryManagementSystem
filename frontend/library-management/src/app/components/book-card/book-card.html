@@ -24,6 +24,10 @@
   <!-- <p>{{ book.author }}</p> -->
   <button (click)="goToDetails(book.id)">See Details</button>
   <button (click)="onBookBought()">Buy Book</button>
+  <button (click)="addToCartlist(book)">Add to Cart</button>
+  @if (successMessage) {
+    <div class="success-message">{{ successMessage }}</div>
+  }
 </div>
 
 <!-- id: number;

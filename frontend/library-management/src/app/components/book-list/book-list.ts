@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, input, OnInit } from '@angular/core';
 import { Book } from '../../models/book.model';
 import { CommonModule } from '@angular/common';
 import { BookService } from '../../services/book';
@@ -16,7 +16,7 @@ import { BookCard } from '../book-card/book-card';
 // export class BookList implements OnInit {
 export class BookList implements OnInit {
   title: string = 'Available Books';
-
+  @Input() refreshCartList!: () => void;
   books: Book[] = [];
   errorMessage = '';
   isLoading = false;
