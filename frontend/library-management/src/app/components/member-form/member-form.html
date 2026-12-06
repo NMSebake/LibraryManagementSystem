@@ -2,10 +2,20 @@
 
 <h2>Membership Sign Up</h2>
 
-<form [formGroup]="memberform">
+<form [formGroup]="memberForm">
   <div class="form-group">
     <label for="name">First Name: </label>
-    <input id="firstname" type="text" formControlName="name" />
+    <input id="firstname" type="text" formControlName="firstname" />
+    @if (firstname!.invalid && (firstname!.dirty || firstname!.touched)) {
+      <div class="error">
+        @if (firstname!.errors?.['required']) {
+          <small>First name needed</small>
+        }
+        @if (firstname!.errors?.['minlength']) {
+          <small>Name must be atleast 3 characters long</small>
+        }
+      </div>
+    }
   </div>
   <div class="form-group">
     <label for="lastname">Last Name: </label>
