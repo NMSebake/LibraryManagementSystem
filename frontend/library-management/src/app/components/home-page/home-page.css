@@ -1,0 +1,90 @@
+
+.home-hero-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+
+
+.left-div {
+    border: 1px solid black;
+    background: linear-gradient(110deg, #102b50, #24558a);
+}
+
+.right-div {
+    border: 1px solid black
+}
+
+.slogan {
+    color: #4169e1;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 1.5px;
+    padding-left: 9px;
+}
+
+.motto {
+    color: wheat;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 1.5px;
+    padding-left: 9px;
+}
+
+.home-description {
+    color: black;
+    font-weight: bold;
+    padding: 1.5px;
+    padding-left: 9px;
+}
+
+#first-button {
+    background-color: red;
+    color: white;
+    font-weight: bold;
+    padding: 8px;
+    margin-left: 9px;
+    border-radius: 15px;
+
+}
+
+#first-button:hover {
+    transform: scale(1.05);
+}
+#second-button {
+    background-color: #102b50;
+    color: white;
+    font-weight: bold;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 15px;
+}
+
+#second-button:hover {
+    transform: scale(1.05);
+}
+
+.image-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.image-container img {
+    width: 400px; 
+    height: 200px;
+    object-fit: fill;
+
+}
+
+#biz-img {
+    object-fit: fill;
+}
+
+.footer {
+
+    background-color: #102b50;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px 15px;
+
+}
