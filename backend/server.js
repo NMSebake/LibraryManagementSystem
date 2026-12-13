@@ -51,7 +51,29 @@ app.post('/books', (req, res) => {
     res.status(201).json(newBook);
 })
 
+
+
 // Still need code for the members
+
+// Get all members
+app.get('/members', (req, res) => {
+    const data = loadData();
+    res.json(data.members);
+});
+
+// Add a member
+app.post('/members', (req, res) => {
+    const data = loadData();
+    const newMember = req.body;
+
+    // ID generation
+    newMember.id = Date.now();
+    data.members.push(newMember);
+    saveData(data);
+    res.status(201).json(newMember);
+});
+
+
 
 // Start the server
 const PORT = 3001;

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Book } from '../models/book.model';
 import { HttpClient } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
+import { Member } from './member';
 
 @Injectable({
   providedIn: 'root',
@@ -29,5 +30,9 @@ export class BookService {
         return throwError(() => error);
       }),
     );
+  }
+
+  addMember(member: Member): Observable<Member> {
+    return this.http.post<Member>(`${this.baseURL}/members`, member);
   }
 }

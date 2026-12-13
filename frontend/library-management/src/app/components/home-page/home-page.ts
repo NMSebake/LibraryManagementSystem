@@ -13,4 +13,8 @@ export class HomePage {
   goToBooks(): void {
     this.router.navigate(['/books']);
   }
+
+  goToSignUp(): void {
+    this.router.navigate(['/member-form']);
+  }
 }

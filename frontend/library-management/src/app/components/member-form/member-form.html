@@ -2,7 +2,7 @@
 
 <h2>Membership Sign Up</h2>
 
-<form [formGroup]="memberForm">
+<form [formGroup]="memberForm" (ngSubmit)="onSubmit()">
   <div class="form-group">
     <label for="name">First Name: </label>
     <input id="firstname" type="text" formControlName="firstname" />
@@ -20,21 +20,72 @@
   <div class="form-group">
     <label for="lastname">Last Name: </label>
     <input id="lastname" type="text" formControlName="lastname" />
+    @if (lastname!.invalid && (lastname!.dirty || lastname!.touched)) {
+      <div class="error">
+        @if (lastname!.errors?.['required']) {
+          <small>Last name needed</small>
+        }
+        @if (lastname!.errors?.['minlength']) {
+          <small>Last name must be atleast 2 characters long</small>
+        }
+      </div>
+    }
   </div>
   <div class="form-group">
     <label for="email">Email: </label>
     <input id="email" type="text" formControlName="email" />
+    @if (email!.invalid && (email!.dirty || email!.touched)) {
+      <div class="error">
+        @if (email!.errors?.['required']) {
+          <small>Email needed</small>
+        }
+        @if (email!.errors?.['email']) {
+          <small>Example test@domain.co.za or test@domain.com</small>
+        }
+      </div>
+    }
   </div>
   <div class="form-group">
-    <label for="cellnumber">Email: </label>
+    <label for="cellnumber">Cell Number: </label>
     <input id="cellnumber" type="cellnumber" formControlName="cellnumber" />
+    @if (cellnumber!.invalid && (cellnumber!.dirty || cellnumber!.touched)) {
+      <div class="error">
+        @if (cellnumber!.errors?.['required']) {
+          <small>Cell number needed</small>
+        }
+        <!-- @if (cellnumber!.errors?.['email']) {
+          <small>Example test@domain.co.za or test@domain.com</small>
+        } -->
+      </div>
+    }
   </div>
   <div class="form-group">
     <label for="dateofbirth">Date of Birth: </label>
     <input id="dateofbirth" type="text" formControlName="dateofbirth" />
+    @if (dateofbirth!.invalid && (dateofbirth!.dirty || dateofbirth!.touched)) {
+      <div class="error">
+        @if (dateofbirth!.errors?.['required']) {
+          <small>Date of Birth needed</small>
+        }
+        @if (dateofbirth!.errors?.['pattern']) {
+          <small>Example yyyy-mm-dd</small>
+        }
+      </div>
+    }
   </div>
   <div class="form-group">
     <label for="address">Residential Address: </label>
     <input id="address" type="text" formControlName="address" />
   </div>
+  <button type="submit" [disabled]="memberForm.invalid">Sign Up</button>
+  @if (submissionSuccess) {
+    <div class="success">
+      <p>Thank you for signing up. You are now a Member</p>
+    </div>
+  }
+  @if (submissionError) {
+    <div class="error">
+      <p>{{ submissionError }}</p>
+    </div>
+  }
 </form>

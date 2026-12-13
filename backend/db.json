@@ -1,4 +1,3 @@
-
 {
   "books": [
     {
@@ -84,6 +83,26 @@
       "totalcopies": 7,
       "price": 450,
       "bookcover": "the-alchemist.png"
+    }
+  ],
+  "members": [
+    {
+      "id": 1797158873918,
+      "firstname": "Nkgopoleng",
+      "lastname": "Nkgopoleng",
+      "email": "sebaketsime@gmail.com",
+      "cellnumber": "0603441970",
+      "dateofbirth": "2000-08-14",
+      "address": "330 Hummingbird Avenue, Heron Hill Garden Estate"
+    },
+    {
+      "id": 1797159553715,
+      "firstname": "Tsime",
+      "lastname": "Tsime",
+      "email": "tsimesebake@gmail.com",
+      "cellnumber": "074169775755",
+      "dateofbirth": "5000-25-55",
+      "address": "500 Juegd road"
     }
   ]
 }
