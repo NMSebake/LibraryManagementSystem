@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { MemberForm } from './components/member-form/member-form';
 import { BookDetail } from './components/book-detail/book-detail';
 import { BookList } from './components/book-list/book-list';
-import { AboutUs } from './about-us/about-us';
+import { AboutUs } from './components/about-us/about-us';
 import { Cart } from './components/cart/cart';
 import { HomePage } from './components/home-page/home-page';
 

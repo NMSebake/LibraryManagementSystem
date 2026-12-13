@@ -1,14 +1,24 @@
-<h1>My Cart</h1>
-
-@for (book of cartlist; track book.id) {
-  <div>
-    <div class="book-cover">
-      <img [src]="book.bookcover" [alt]="book.title" class="book-cover" width="100" />
+<div class="sections">
+  <section class="book-cart">
+    <h1>My Cart</h1>
+    @for (book of cartlist; track book.id) {
+      <div>
+        <div class="book-cover">
+          <img [src]="book.bookcover" [alt]="book.title" class="book-cover" width="100" />
+        </div>
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.author }}</p>
+        <p>{{ book.price | currency }}</p>
+      </div>
+    } @empty {
+      <p>Your Cart is empty.</p>
+    }
+  </section>
+  <section class="checkout">
+    <div class="check-out-div">
+      <h1>Cart Summary</h1>
+      <p>Total Items: {{ cartlist.length }}</p>
+      <p class="price">Total Value: {{ totalCartlistValue | currency }}</p>
     </div>
-    <h3>{{ book.title }}</h3>
-    <p>{{ book.author }}</p>
-    <p>{{ book.price | currency }}</p>
-  </div>
-} @empty {
-  <p>Your Cart is empty.</p>
-}
+  </section>
+</div>

@@ -16,6 +16,13 @@ export class Cart implements OnInit {
   ngOnInit(): void {
     this.cartlistService.cartlist$.subscribe((books) => {
       this.cartlist = books;
+      this.calculateCartlistTotal();
     });
+  }
+
+  totalCartlistValue: number = 0;
+
+  calculateCartlistTotal(): void {
+    this.totalCartlistValue = this.cartlist.reduce((total, book) => total + book.price, 0);
   }
 }
